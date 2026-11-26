@@ -1,0 +1,25 @@
+#pernaE, #pernaD {
+    width: 40px;
+    height: 3px;
+    background-color: black;
+    position: absolute;
+    top: 130px;
+    display: none;
+}
+
+#pernaE {
+    left: 40px;
+    transform: rotate(-45deg);
+}
+
+#pernaD {
+    left: 73px;
+    transform: rotate(45deg);
+}
+
+#rosto {
+    position: absolute;
+    top: 30px;
+    left: 62px;
+    display: none;
+}
