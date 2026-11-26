@@ -6,14 +6,6 @@ const descartados = document.getElementById("descartados");
 const tentativasHTML = document.getElementById("tentativas");
 const status = document.getElementById("status");
 
-const cabeca = document.getElementById("cabeca");
-const corpo = document.getElementById("corpo");
-const bracoE = document.getElementById("bracoE");
-const bracoD = document.getElementById("bracoD");
-const pernaE = document.getElementById("pernaE");
-const pernaD = document.getElementById("pernaD");
-const rosto = document.getElementById("rosto");
-
 let palavras = ["SUPER", "CATEDRAL", "AURORA", "RADIO", "ESCORPIAO", "SUPERNOVA", "JABUTICABEIRA", "CURIOSO", "ACONTECE", "MARIA", "MONSTROS", "MENINOS E MENINAS", "PILANTRA", "JULHO", "ME LAMBE", "LOUQUINHO", "SANTO", "IDIOTA", "HOTEL SAN DIEGO", "BARCELONA"];
 let tentativas = 7;
 let escondidaP = "";
@@ -74,31 +66,27 @@ btnTestar.addEventListener("click", testarLetra);
 
 function desenharBoneco() {
 
-    if (tentativas == 6) {
-        cabeca.style.display = "block";
-    }
+    let partes = [
+        "cabeca",
+        "corpo",
+        "bracoE",
+        "bracoD",
+        "pernaE",
+        "pernaD",
+        "rosto"
+    ];
 
-    if (tentativas == 5) {
-        corpo.style.display = "block";
-    }
+    let erros = 7 - tentativas;
 
-    if (tentativas == 4) {
-        bracoE.style.display = "block";
+    if (erros > 0) {
+        document.getElementById(partes[erros - 1]).style.display = "block";
     }
+}
 
-    if (tentativas == 3) {
-        bracoD.style.display = "block";
-    }
-
-    if (tentativas == 2) {
-        pernaE.style.display = "block";
-    }
-
-    if (tentativas == 1) {
-        pernaD.style.display = "block";
-    }
-
-    if (tentativas == 0) {
-        rosto.style.display = "block";
-    }
+if (tentativas === 0 && !ganhou) {
+    status.innerHTML = "Que pena! Tente novamente!";
+    finalizarJogo();
+}else if{
+    status.innerHTML = "Parabéns! Você conseguiu adivinhar a música!";
+    finalizarJogo();
 }

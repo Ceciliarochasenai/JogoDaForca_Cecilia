@@ -7,24 +7,29 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div>
+  <div class="boxJogo">
     <h1>JOGO DA FORCA</h1>
 
     <div id="forca">
-     <div id="cabeca"></div>
-     <div id="corpo"></div>
-     <div id="bracoE"></div>
-     <div id="bracoD"></div>
-     <div id="pernaE"></div>
-     <div id="pernaD"></div>
-     <div id="rosto"></div>
+    <div id="base"></div>
+    <div id="haste"></div>
+    <div id="topo"></div>
+    <div id="corda"></div>
+
+    <div id="cabeca"></div>
+    <div id="corpo"></div>
+    <div id="bracoE"></div>
+    <div id="bracoD"></div>
+    <div id="pernaE"></div>
+    <div id="pernaD"></div>
+    <div id="rosto"></div>
     </div>
 
     <button id="sortear">Sortear Palavra</button>
 
-    <p>palavra <strong id="icons"></strong></p>
     <p>Tentativas: <span id="tentativas">7</span></p>
     <p>Letras inválidas: <span id="descartados"></span></p>
+    <p>palavra <strong id="icons"></strong></p>
 
     <input type="text" id="digitar" maxlength="1" placeholder="coloque a letra">
     <button id="btnTestar">Testar</button>
