@@ -7,37 +7,60 @@ const tentativasHTML = document.getElementById("tentativas");
 const status = document.getElementById("status");
 
 let palavras = ["SUPER", "CATEDRAL", "AURORA", "RADIO", "ESCORPIAO", "SUPERNOVA", "JABUTICABEIRA", "CURIOSO", "ACONTECE", "MARIA", "MONSTROS", "MENINOS E MENINAS", "PILANTRA", "JULHO", "ME LAMBE", "LOUQUINHO", "SANTO", "IDIOTA", "HOTEL SAN DIEGO", "BARCELONA"];
-let tentativas = 7;
+
+let tentativas = 6;
 let escondidaP = "";
-
-botao.addEventListener("click", function() {
-
-    let numero = Math.floor(Math.random() * palavras.length);
-    escondidaP = palavras[numero];
-    result.innerHTML = "_ ".repeat(escondidaP.length);
-
-});
-
 let letrasUsadas = [];
 let letrasErradas = [];
+let jogoAtivo = false;
+
+botao.addEventListener("click", function() {
+    let numero = Math.floor(Math.random() * palavras.length);
+
+    escondidaP = palavras[numero];
+    tentativas = 6;
+    letrasUsadas = [];
+    letrasErradas = [];
+    jogoAtivo = true;
+
+    tentativasHTML.innerHTML = tentativas;
+    descartados.innerHTML = "";
+    status.innerHTML = "";
+    digitar.value = "";
+
+    result.innerHTML = "_ ".repeat(escondidaP.length);
+
+    esconderBoneco();
+});
+
+function esconderBoneco() {
+    let partes = ["cabeca", "corpo", "bracoE", "bracoD", "pernaE", "pernaD", "rosto"];
+
+    partes.forEach(function(parte) {
+        document.getElementById(parte).style.display = "none";
+    });
+}
 
 function testarLetra() {
+    if (!jogoAtivo) {
+        status.innerHTML = "Primeiro sorteie uma palavra!";
+        return;
+    }
 
     let letra = digitar.value.toUpperCase();
 
-    if (letra == "" || letrasUsadas.includes(letra)) {
+    if (letra === "" || letrasUsadas.includes(letra) || !/^[A-Z]$/.test(letra)) {
+        digitar.value = "";
         return;
     }
 
     letrasUsadas.push(letra);
 
     if (escondidaP.includes(letra)) {
-
         let palavraExibida = "";
 
         for (let i = 0; i < escondidaP.length; i++) {
-
-            if (letrasUsadas.includes(escondidaP[i])) {
+            if (escondidaP[i] === " " || letrasUsadas.includes(escondidaP[i])) {
                 palavraExibida += escondidaP[i] + " ";
             } else {
                 palavraExibida += "_ ";
@@ -47,25 +70,44 @@ function testarLetra() {
         result.innerHTML = palavraExibida;
 
     } else {
-
         tentativas--;
-
         letrasErradas.push(letra);
 
         tentativasHTML.innerHTML = tentativas;
-
         descartados.innerHTML = letrasErradas.join(", ");
 
         desenharBoneco();
     }
 
     digitar.value = "";
+
+    let ganhou = [...escondidaP].every(function(letra) {
+        return letra === " " || letrasUsadas.includes(letra);
+    });
+
+    if (ganhou) {
+        status.innerHTML = "Parabéns! Você acertou!";
+        jogoAtivo = false;
+    } else if (tentativas === 0) {
+        status.innerHTML = "Que pena! A palavra era: " + escondidaP;
+        jogoAtivo = false;
+    }
+
+    if (ganhou) {
+    status.innerHTML = "Parabéns! Você acertou!";
+    status.style.display = "block";
+    jogoAtivo = false;
+
+    } else if (tentativas === 0) {
+    status.innerHTML = "Que pena! A palavra era: " + escondidaP;
+    status.style.display = "block";
+    jogoAtivo = false;
+}
 }
 
 btnTestar.addEventListener("click", testarLetra);
 
 function desenharBoneco() {
-
     let partes = [
         "cabeca",
         "corpo",
@@ -76,17 +118,9 @@ function desenharBoneco() {
         "rosto"
     ];
 
-    let erros = 7 - tentativas;
+    let erros = 6 - tentativas;
 
     if (erros > 0) {
         document.getElementById(partes[erros - 1]).style.display = "block";
     }
-}
-
-if (tentativas === 0 && !ganhou) {
-    status.innerHTML = "Que pena! Tente novamente!";
-    finalizarJogo();
-}else if{
-    status.innerHTML = "Parabéns! Você conseguiu adivinhar a música!";
-    finalizarJogo();
 }
