@@ -108,15 +108,7 @@ function testarLetra() {
 btnTestar.addEventListener("click", testarLetra);
 
 function desenharBoneco() {
-    let partes = [
-        "cabeca",
-        "corpo",
-        "bracoE",
-        "bracoD",
-        "pernaE",
-        "pernaD",
-        "rosto"
-    ];
+    let partes = ["cabeca", "corpo", "bracoE", "bracoD", "pernaE", "pernaD", "rosto"];
 
     let erros = 6 - tentativas;
 
